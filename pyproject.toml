@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fin-model-reviewer"
+version = "0.1.0"
+description = "Modular reviewer that parses and validates Excel financial models."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["openpyxl>=3.1,<4.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "httpx>=0.27"]
+web = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "python-multipart>=0.0.9",
+]
+
+[project.scripts]
+fin-model-reviewer = "fin_model_reviewer.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["fin_model_reviewer*", "web*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
